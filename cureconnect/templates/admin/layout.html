@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CureConnect Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            CureConnect
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="{{ url_for('admin_views.dashboard') }}" class="{% block nav_dashboard %}{% endblock %}">Dashboard</a></li>
+            <li><a href="{{ url_for('admin_views.patients') }}" class="{% block nav_patients %}{% endblock %}">Patients</a></li>
+            <li><a href="{{ url_for('admin_views.appointments') }}" class="{% block nav_appointments %}{% endblock %}">Appointments</a></li>
+            <li><a href="#" class="{% block nav_doctors %}{% endblock %}">Doctors</a></li>
+            <li><a href="#" class="{% block nav_reports %}{% endblock %}">Reports</a></li>
+            <li><a href="#" class="{% block nav_settings %}{% endblock %}">Settings</a></li>
+        </ul>
+        <div class="logout-btn">
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <div class="page-title">{% block page_title %}Dashboard{% endblock %}</div>
+            <div class="header-actions">
+                <button class="btn btn-blue">Next (Dr. 1)</button>
+                <button class="btn btn-green">Next (Dr. 2)</button>
+                <div class="user-info">Welcome, Admin</div>
+            </div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="content-container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

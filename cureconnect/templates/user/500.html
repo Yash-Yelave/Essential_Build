@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 Error - CureConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 style="color: #dc3545;">500 Internal Server Error</h1>
+            <p>Something went wrong. Please try again later.</p>
+            <div class="auth-footer">
+                <a href="{{ url_for('user_views.dashboard') }}">Return to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

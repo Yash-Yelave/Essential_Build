@@ -1,0 +1,55 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Appointments - CureConnect Admin{% endblock %}
+{% block nav_appointments %}active{% endblock %}
+{% block page_title %}Appointments{% endblock %}
+
+{% block content %}
+<div class="card-header-flex">
+    <h3 style="margin:0; font-size: 1.2rem; color: var(--text-dark);">Today's Appointments</h3>
+    <div style="display: flex; gap: 10px;">
+        <button class="btn btn-gray">View All</button>
+        <button class="btn btn-blue">Book Appointment</button>
+    </div>
+</div>
+
+<div class="grid-2">
+    <!-- Doctor 1 Panel -->
+    <div class="card" style="padding: 0; overflow: hidden; border-top: 4px solid var(--primary-blue);">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Patient</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 30px; color: var(--text-muted);">No appointments</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Doctor 2 Panel -->
+    <div class="card" style="padding: 0; overflow: hidden; border-top: 4px solid var(--primary-green);">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Patient</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 30px; color: var(--text-muted);">No appointments</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

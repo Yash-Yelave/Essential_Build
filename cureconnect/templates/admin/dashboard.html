@@ -1,0 +1,62 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Dashboard - CureConnect Admin{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- Key Metrics -->
+<div class="grid-4">
+    <div class="card">
+        <div class="metric-label">Total Patients</div>
+        <div class="metric-value">{{ total_patients }}</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Appointments Today</div>
+        <div class="metric-value">{{ appointments_today }}</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Tokens Running</div>
+        <div class="metric-value text-green">{{ tokens_running }}</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Pending</div>
+        <div class="metric-value text-orange">{{ pending_tokens }}</div>
+    </div>
+</div>
+
+<!-- Queue Management -->
+<div class="grid-2">
+    <!-- Doctor 1 Queue -->
+    <div class="queue-panel">
+        <div class="queue-header blue">
+            <h3>General Physician</h3>
+            <p>Doctor 1</p>
+        </div>
+        <div class="queue-body">
+            <div class="token-display">
+                <div class="token-label">Current Token</div>
+                <div class="token-number">#{{ queues[1] }}</div>
+            </div>
+            <div class="pending-count">Pending Patients: {{ queues['1_pending'] }}</div>
+            <button class="btn btn-blue btn-full">Call Next Patient &gt;</button>
+        </div>
+    </div>
+
+    <!-- Doctor 2 Queue -->
+    <div class="queue-panel">
+        <div class="queue-header green">
+            <h3>Specialist</h3>
+            <p>Doctor 2</p>
+        </div>
+        <div class="queue-body">
+            <div class="token-display">
+                <div class="token-label">Current Token</div>
+                <div class="token-number">#{{ queues[2] }}</div>
+            </div>
+            <div class="pending-count">Pending Patients: {{ queues['2_pending'] }}</div>
+            <button class="btn btn-green btn-full">Call Next Patient &gt;</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

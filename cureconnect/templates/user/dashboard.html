@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - CureConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+    <div class="user-dashboard">
+        <div class="dashboard-header">
+            <h2>Welcome, {{ session['user'] }}</h2>
+            <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
+        </div>
+
+        {% if appointments %}
+            {% for appt in appointments %}
+            <div class="status-card" style="margin-bottom: 20px;">
+                <div class="status-icon">📅</div>
+                <div class="status-title">Appointment with {{ appt.doctor_name }}</div>
+                <p class="status-desc">Date: {{ appt.appointment_date }} | Status: {{ appt.status }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="status-card">
+            <div class="status-icon">📅</div>
+            <div class="status-title">No Upcoming Appointments</div>
+            <p class="status-desc">You are all caught up! Book a new appointment if you need to see a doctor.</p>
+            
+            <a href="#" class="btn-book">Book Appointment</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
